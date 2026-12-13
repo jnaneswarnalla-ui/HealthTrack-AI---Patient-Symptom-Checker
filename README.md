@@ -242,9 +242,26 @@ HealthTrack AI handles failure modes gracefully without exposing internal stack 
 
 ---
 
+## Key Architectural & Engineering Decisions
+
+1. **Random Forest Classifier with Balanced Class Weights**: Selected `RandomForestClassifier` (`n_estimators=200`, `max_depth=12`, `min_samples_leaf=2`, `class_weight="balanced"`, `random_state=42`) because it handles multi-hot binary symptom combinations natively without requiring feature scaling, resists overfitting via depth/leaf constraints, and provides multi-class `predict_proba()` scores for top-3 ranking.
+2. **Persisting Metadata Inside the Joblib Bundle**: `models/symptom_classifier.joblib` stores `model`, `feature_names`, `class_labels`, and `model_version` together in a single dictionary rather than saving a bare estimator. This prevents silent feature-order drift between training and inference.
+3. **Confidence Threshold & No-Prediction State (`MIN_CONFIDENCE_THRESHOLD = 0.20`)**: Rather than forcing a condition suggestion on weak or ambiguous inputs, predictions below 20% are filtered out and replaced with a clear `no_prediction` guidance state.
+4. **Separation of ML Logic (`src/`) from UI (`components/`)**: Keeping dataset generation, preprocessing, training, and prediction completely independent of Streamlit enables deterministic unit testing (`pytest -v`) and easy future reuse behind an API.
+5. **Session-Only State & Informational Duration**: No login or database is used, ensuring zero persistent storage of user health entries. Optional symptom duration is captured solely for the user's downloaded JSON/CSV summary and is deliberately excluded from model features since it was not part of synthetic training data.
+6. **Stratified Split Without Data Leakage**: Evaluation uses an 80/20 stratified `train_test_split` with a fixed seed (`42`) prior to fitting, and writes real test-split metrics directly to `reports/model_evaluation.json` for display on the **About the Model** page.
+
+---
+
 ## AI Usage Disclosure
 
-- **Development Environment**: **Google Antigravity** was used as an AI-assisted development environment during the creation of this project.
-- **AI-Assisted Tasks**: Project scaffolding, synthetic dataset generator design (`src/data_generator.py`), Scikit-learn training/evaluation pipeline (`src/train_model.py`, `src/preprocessing.py`), prediction service (`src/predictor.py`), Streamlit UI components and CSS styling (`app.py`, `components/*`, `assets/styles.css`), Pytest test suite (`tests/*`), and documentation (`README.md`, `DEMO_SCRIPT.md`).
-- **Verification & Validation**: All generated Python modules, ML training outputs, evaluation metrics (`reports/model_evaluation.json`), Pytest test cases, and the live Streamlit application were executed and verified in the local environment.
+- **AI Tools Used**: **Google Antigravity** (AI-assisted coding environment powered by Gemini) was used to accelerate development.
+- **Parts Touched by AI**: Project structure scaffolding, synthetic dataset generator (`src/data_generator.py`), preprocessing and training/evaluation pipeline (`src/preprocessing.py`, `src/train_model.py`), inference and export service (`src/predictor.py`), Streamlit UI components and CSS (`app.py`, `components/*`, `assets/styles.css`), automated Pytest tests (`tests/*`), and documentation (`README.md`, `DEMO_SCRIPT.md`).
+- **What Was Verified and Changed Afterwards**:
+  - Executed `python -m src.train_model` locally and verified all reported evaluation metrics against `reports/model_evaluation.json` (`0.8389` accuracy, `0.8366` macro F1 on 180 test records).
+  - Executed `python -m compileall` and `python -m pytest -v` (23/23 tests passing).
+  - Inspected the live running Streamlit app at `http://localhost:8501` across every page and fixed several issues discovered during inspection:
+    - Fixed Streamlit checkbox state loss when filtering symptoms via the search bar by persisting selections in `st.session_state["selected_symptom_set"]` via an `on_change` callback (`components/symptom_form.py`).
+    - Fixed button navigation state updates (`components/dashboard.py`) using `on_click` callbacks so page switching never mutates widget-bound keys after instantiation.
+    - Fixed a duplicated `"Important Medical Disclaimer:"` prefix across UI banners (`src/config.py`), raw backticks rendered inside HTML cards (`components/how_it_works.py`), truncated `"Predict Conditions"` button width (`components/symptom_form.py`), KPI percentage wrapping (`assets/styles.css`), overlapping confusion matrix axis labels (`components/about_model.py`), and uneven workflow card heights (`components/dashboard.py`, `components/how_it_works.py`).
 - **Synthetic Data Disclosure**: All symptom records in `data/symptoms_dataset.csv` and condition associations in `src/data_generator.py` are 100% synthetic and illustrative.

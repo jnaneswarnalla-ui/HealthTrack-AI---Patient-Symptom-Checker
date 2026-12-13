@@ -1,6 +1,9 @@
 # HealthTrack AI — Screen-Share Presentation & Demo Script (5–7 Minutes)
 
-**Presenter Notes:** Speak clearly and naturally at a steady pace. Keep the terminal, VS Code/editor, and running Streamlit browser tab open side-by-side so you can transition smoothly between the live app, test output, and code walkthrough.
+**Recording Checklist (Submission Requirements):**
+- **Length & Size:** Keep under **10 minutes** (target 5–7 minutes) and **under 250 MB** (1080p MP4 at moderate bitrate works well).
+- **Webcam On:** Keep your camera overlay enabled so reviewers can see you presenting your own work.
+- **Setup:** Keep the running Streamlit browser tab (`streamlit run app.py`), your code editor (`src/preprocessing.py`, `src/train_model.py`, `src/predictor.py`), and a terminal window open side-by-side.
 
 ---
 
@@ -74,15 +77,16 @@
 
 ---
 
-## 7. Quick Code Walkthrough & Automated Tests (~1 minute)
+## 7. Core Code Walkthrough & Why It Was Built This Way (~1.5–2 minutes)
 
-*(Switch to editor/VS Code showing `src/preprocessing.py`, `src/predictor.py`, and terminal.)*
+*(Switch to editor/VS Code showing `src/preprocessing.py`, `src/train_model.py`, `src/predictor.py`, and terminal.)*
 
-> "Briefly looking at the modular codebase:
-> - `src/config.py` centralizes the 20 symptoms, condition descriptions, and disclaimers.
-> - `src/preprocessing.py` handles normalization, empty/unsupported symptom validation, and multi-hot binary encoding in the exact training column order.
-> - `src/predictor.py` encapsulates `SymptomPredictor`, safely loads the Joblib bundle with `ModelLoadError` and `PredictionError` handling, ranks `predict_proba()` outputs, enforces the confidence threshold, and formats JSON/CSV exports.
-> - Finally, in the terminal, running `pytest -v` executes 23 automated tests covering dataset reproducibility, validation edge cases, model loading/corruption handling, ranking, and no-prediction fallbacks."
+> "Now let's spend a minute walking through the core backend modules and **why** I structured them this way:
+> - **Decoupled Architecture (`src/` vs `components/`)**: I separated all ML and validation logic from Streamlit UI files so the pipeline can be tested deterministically with Pytest without needing a browser or Streamlit runtime.
+> - **`src/preprocessing.py`**: Centralizes symptom normalization and `encode_symptoms()`, mapping display names into an exact 20-column binary `DataFrame`. Validating inputs here guarantees empty or unsupported selections fail cleanly before touching the model.
+> - **`src/train_model.py`**: Uses a stratified 80/20 split with fixed seed `42` before training a balanced `RandomForestClassifier`, then saves both the model **and** `feature_names` + `class_labels` inside `symptom_classifier.joblib` so training and inference column orders can never drift apart.
+> - **`src/predictor.py`**: `SymptomPredictor` safely loads the Joblib bundle (`ModelLoadError`), checks probability validity (`PredictionError`), ranks `predict_proba()` outputs descending, applies the 20% confidence threshold so weak inputs yield a clean no-prediction message instead of fabricated results, and formats JSON/CSV downloads.
+> - Finally, in the terminal, running `pytest -v` executes 23 automated tests verifying all of these guarantees."
 
 *(Run `pytest -v` or show the passing output in terminal.)*
 
