@@ -1,0 +1,347 @@
+/* HealthTrack AI - Custom Healthcare SaaS Theme Styles */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+    --ht-primary: #2563EB;
+    --ht-primary-dark: #1D4ED8;
+    --ht-primary-light: #EFF6FF;
+    --ht-secondary: #0F766E;
+    --ht-secondary-light: #F0FDFA;
+    --ht-bg: #F8FAFC;
+    --ht-card: #FFFFFF;
+    --ht-text: #1E293B;
+    --ht-muted: #64748B;
+    --ht-border: #E2E8F0;
+    --ht-warning: #F59E0B;
+    --ht-warning-bg: #FFFBEB;
+    --ht-danger: #DC2626;
+    --ht-danger-bg: #FEF2F2;
+    --ht-shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+    --ht-shadow-md: 0 4px 14px rgba(15, 23, 42, 0.07);
+    --ht-radius: 14px;
+}
+
+html, body, [class*="css"] {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    color: var(--ht-text);
+}
+
+.stApp {
+    background-color: var(--ht-bg);
+}
+
+/* Main container spacing */
+.block-container {
+    padding-top: 2rem;
+    padding-bottom: 3rem;
+    max-width: 1120px;
+}
+
+/* Sidebar styling */
+[data-testid="stSidebar"] {
+    background-color: #FFFFFF;
+    border-right: 1px solid var(--ht-border);
+}
+
+.ht-brand-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0.75rem 0.5rem 1rem 0.5rem;
+    border-bottom: 1px solid var(--ht-border);
+    margin-bottom: 1rem;
+}
+
+.ht-brand-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--ht-primary) 0%, var(--ht-secondary) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #FFFFFF;
+    font-weight: 700;
+    font-size: 1.25rem;
+    box-shadow: 0 4px 10px rgba(37, 99, 235, 0.22);
+    flex-shrink: 0;
+}
+
+.ht-brand-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--ht-text);
+    line-height: 1.2;
+}
+
+.ht-brand-subtitle {
+    font-size: 0.75rem;
+    color: var(--ht-secondary);
+    font-weight: 600;
+    letter-spacing: 0.02em;
+}
+
+.ht-sidebar-disclaimer {
+    background-color: var(--ht-warning-bg);
+    border: 1px solid #FDE68A;
+    border-left: 4px solid var(--ht-warning);
+    border-radius: 10px;
+    padding: 0.75rem 0.85rem;
+    font-size: 0.78rem;
+    line-height: 1.45;
+    color: #78350F;
+    margin-top: 1.25rem;
+}
+
+/* Hero Banner */
+.ht-hero {
+    background: linear-gradient(135deg, #EFF6FF 0%, #F0FDFA 100%);
+    border: 1px solid #DBEAFE;
+    border-radius: 18px;
+    padding: 2rem 2.25rem;
+    box-shadow: var(--ht-shadow-sm);
+    margin-bottom: 1.5rem;
+}
+
+.ht-hero-badge {
+    display: inline-block;
+    background-color: #FFFFFF;
+    color: var(--ht-secondary);
+    border: 1px solid #CCFBF1;
+    border-radius: 999px;
+    padding: 0.25rem 0.8rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+}
+
+.ht-hero-title {
+    font-size: 2.15rem;
+    font-weight: 700;
+    color: var(--ht-text);
+    margin: 0 0 0.35rem 0;
+    letter-spacing: -0.02em;
+}
+
+.ht-hero-tagline {
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--ht-primary);
+    margin: 0 0 0.75rem 0;
+}
+
+.ht-hero-desc {
+    font-size: 0.98rem;
+    color: var(--ht-muted);
+    line-height: 1.6;
+    max-width: 780px;
+    margin: 0;
+}
+
+/* Cards */
+.ht-card {
+    background-color: var(--ht-card);
+    border: 1px solid var(--ht-border);
+    border-radius: var(--ht-radius);
+    padding: 1.35rem 1.4rem;
+    box-shadow: var(--ht-shadow-sm);
+    height: 100%;
+}
+
+.ht-card-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background-color: var(--ht-primary-light);
+    color: var(--ht-primary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 0.85rem;
+}
+
+.ht-card-icon.teal {
+    background-color: var(--ht-secondary-light);
+    color: var(--ht-secondary);
+}
+
+.ht-card-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--ht-text);
+    margin-bottom: 0.45rem;
+}
+
+.ht-card-text {
+    font-size: 0.9rem;
+    color: var(--ht-muted);
+    line-height: 1.55;
+    margin: 0;
+}
+
+/* Category Panel */
+.ht-category-header {
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--ht-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 0.5rem;
+    padding-bottom: 0.35rem;
+    border-bottom: 2px solid #E2E8F0;
+}
+
+/* Symptom Pills */
+.ht-pill-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0.5rem 0 0.75rem 0;
+}
+
+.ht-pill {
+    display: inline-flex;
+    align-items: center;
+    background-color: var(--ht-primary-light);
+    color: var(--ht-primary-dark);
+    border: 1px solid #BFDBFE;
+    border-radius: 999px;
+    padding: 0.28rem 0.78rem;
+    font-size: 0.84rem;
+    font-weight: 600;
+}
+
+/* Result Condition Card */
+.ht-result-card {
+    background-color: #FFFFFF;
+    border: 1px solid var(--ht-border);
+    border-left: 5px solid var(--ht-primary);
+    border-radius: var(--ht-radius);
+    padding: 1.25rem 1.4rem;
+    box-shadow: var(--ht-shadow-md);
+    margin-bottom: 1rem;
+}
+
+.ht-result-card.rank-1 {
+    border-left-color: var(--ht-primary);
+}
+
+.ht-result-card.rank-2 {
+    border-left-color: var(--ht-secondary);
+}
+
+.ht-result-card.rank-3 {
+    border-left-color: #64748B;
+}
+
+.ht-result-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 0.55rem;
+}
+
+.ht-result-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--ht-text);
+}
+
+.ht-score-badge {
+    background-color: var(--ht-primary-light);
+    color: var(--ht-primary-dark);
+    border: 1px solid #BFDBFE;
+    border-radius: 999px;
+    padding: 0.25rem 0.75rem;
+    font-size: 0.84rem;
+    font-weight: 700;
+}
+
+.ht-progress-track {
+    width: 100%;
+    height: 10px;
+    background-color: #E2E8F0;
+    border-radius: 999px;
+    overflow: hidden;
+    margin: 0.45rem 0 0.75rem 0;
+}
+
+.ht-progress-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--ht-primary) 0%, var(--ht-secondary) 100%);
+}
+
+/* Disclaimers */
+.ht-disclaimer-box {
+    background-color: var(--ht-warning-bg);
+    border: 1px solid #FDE68A;
+    border-left: 5px solid var(--ht-warning);
+    border-radius: 12px;
+    padding: 1rem 1.2rem;
+    color: #78350F;
+    font-size: 0.9rem;
+    line-height: 1.55;
+    margin-top: 1rem;
+}
+
+.ht-emergency-box {
+    background-color: var(--ht-danger-bg);
+    border: 1px solid #FECACA;
+    border-left: 5px solid var(--ht-danger);
+    border-radius: 12px;
+    padding: 0.95rem 1.2rem;
+    color: #7F1D1D;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    margin-top: 0.75rem;
+}
+
+/* Metric KPI card */
+.ht-kpi-card {
+    background-color: #FFFFFF;
+    border: 1px solid var(--ht-border);
+    border-radius: 12px;
+    padding: 1rem 1.15rem;
+    box-shadow: var(--ht-shadow-sm);
+    text-align: center;
+}
+
+.ht-kpi-value {
+    font-size: 1.65rem;
+    font-weight: 700;
+    color: var(--ht-primary);
+    line-height: 1.2;
+}
+
+.ht-kpi-label {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--ht-muted);
+    margin-top: 0.25rem;
+}
+
+/* Button polish */
+.stButton > button[kind="primary"] {
+    background: linear-gradient(135deg, var(--ht-primary) 0%, #1D4ED8 100%);
+    border: none;
+    border-radius: 10px;
+    font-weight: 600;
+    padding: 0.55rem 1.2rem;
+    box-shadow: 0 3px 10px rgba(37, 99, 235, 0.2);
+}
+
+.stButton > button {
+    border-radius: 10px;
+    font-weight: 600;
+}
+
+.stDownloadButton > button {
+    border-radius: 10px;
+    font-weight: 600;
+}
