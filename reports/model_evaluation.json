@@ -1,7 +1,7 @@
 {
   "model_version": "1.0.0",
   "algorithm": "Random Forest Classifier (Scikit-learn)",
-  "trained_at": "2026-12-13T04:51:26.662247+00:00",
+  "trained_at": "2026-12-13T06:23:44.011280+00:00",
   "random_seed": 42,
   "test_size": 0.2,
   "dataset_summary": {

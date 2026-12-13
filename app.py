@@ -15,6 +15,7 @@ from components.sidebar import render_sidebar
 from components.symptom_form import render_symptom_checker
 from src.config import APP_TITLE, MODEL_PATH, STYLES_PATH
 from src.predictor import ModelLoadError, SymptomPredictor
+from src.train_model import train_and_evaluate
 
 logging.basicConfig(
     level=logging.INFO,
@@ -61,8 +62,22 @@ def main() -> None:
         except ModelLoadError as exc:
             st.error(
                 f"Model initialization error: {exc} "
-                "Run `python -m src.train_model` and refresh the application."
+                "Run `python -m src.train_model` in your active environment and refresh, "
+                "or click the button below to retrain locally."
             )
+            if st.button("Retrain Model for Current Environment", type="primary", key="btn_retrain_env"):
+                try:
+                    with st.spinner("Training model for your current Python environment..."):
+                        train_and_evaluate(force_regenerate_data=False)
+                    get_predictor.clear()
+                    st.success("Model retrained successfully. Reloading...")
+                    st.rerun()
+                except Exception:
+                    logger.exception("In-app model retraining failed")
+                    st.error(
+                        "Automatic retraining failed. Please run `python -m src.train_model` "
+                        "in your terminal and check logs."
+                    )
             return
         except Exception:
             logger.exception("Unexpected failure initializing predictor")

@@ -14,6 +14,7 @@ from typing import Any, Dict, Tuple
 
 import joblib
 import pandas as pd
+import sklearn
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import (
     accuracy_score,
@@ -170,6 +171,7 @@ def train_and_evaluate(
         "class_labels": class_labels,
         "model_version": MODEL_VERSION,
         "algorithm": MODEL_ALGORITHM_NAME,
+        "sklearn_version": sklearn.__version__,
         "trained_at": trained_at,
         "random_seed": seed,
         "metrics_summary": metrics_summary,
