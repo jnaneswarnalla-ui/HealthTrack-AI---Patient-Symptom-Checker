@@ -1,0 +1,359 @@
+{
+  "model_version": "1.0.0",
+  "algorithm": "Random Forest Classifier (Scikit-learn)",
+  "trained_at": "2026-12-13T04:51:26.662247+00:00",
+  "random_seed": 42,
+  "test_size": 0.2,
+  "dataset_summary": {
+    "dataset_path": "symptoms_dataset.csv",
+    "total_records": 900,
+    "train_records": 720,
+    "test_records": 180,
+    "num_features": 20,
+    "num_classes": 12,
+    "class_distribution": {
+      "Allergic Rhinitis": 75,
+      "Bronchitis": 75,
+      "Common Cold": 75,
+      "Dermatitis": 75,
+      "Food Poisoning": 75,
+      "Gastroenteritis": 75,
+      "Influenza": 75,
+      "Migraine": 75,
+      "Sinusitis": 75,
+      "Tension Headache": 75,
+      "Urinary Tract Infection": 75,
+      "Viral Fever": 75
+    }
+  },
+  "metrics": {
+    "accuracy": 0.8389,
+    "macro_precision": 0.8432,
+    "macro_recall": 0.8389,
+    "macro_f1": 0.8366
+  },
+  "class_labels": [
+    "Allergic Rhinitis",
+    "Bronchitis",
+    "Common Cold",
+    "Dermatitis",
+    "Food Poisoning",
+    "Gastroenteritis",
+    "Influenza",
+    "Migraine",
+    "Sinusitis",
+    "Tension Headache",
+    "Urinary Tract Infection",
+    "Viral Fever"
+  ],
+  "feature_names": [
+    "fever",
+    "fatigue",
+    "weakness",
+    "chills",
+    "cough",
+    "sore_throat",
+    "shortness_of_breath",
+    "runny_nose",
+    "nausea",
+    "vomiting",
+    "diarrhea",
+    "abdominal_pain",
+    "headache",
+    "dizziness",
+    "loss_of_balance",
+    "chest_pain",
+    "joint_pain",
+    "muscle_pain",
+    "skin_rash",
+    "loss_of_appetite"
+  ],
+  "feature_importances": {
+    "runny_nose": 0.088659,
+    "skin_rash": 0.081911,
+    "abdominal_pain": 0.076276,
+    "loss_of_appetite": 0.072339,
+    "cough": 0.067934,
+    "headache": 0.065897,
+    "fever": 0.059976,
+    "chills": 0.058735,
+    "diarrhea": 0.058583,
+    "muscle_pain": 0.055774,
+    "shortness_of_breath": 0.049864,
+    "nausea": 0.04871,
+    "vomiting": 0.037986,
+    "dizziness": 0.037488,
+    "fatigue": 0.030631,
+    "weakness": 0.029022,
+    "joint_pain": 0.02894,
+    "sore_throat": 0.028173,
+    "chest_pain": 0.016479,
+    "loss_of_balance": 0.006622
+  },
+  "confusion_matrix": [
+    [
+      9,
+      0,
+      4,
+      0,
+      0,
+      0,
+      0,
+      0,
+      2,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      15,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      11,
+      0,
+      0,
+      0,
+      1,
+      0,
+      2,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      15,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      15,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      14,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      14,
+      0,
+      0,
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      12,
+      0,
+      3,
+      0,
+      0
+    ],
+    [
+      3,
+      0,
+      6,
+      0,
+      0,
+      0,
+      0,
+      0,
+      6,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      2,
+      0,
+      13,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      2,
+      0,
+      0,
+      0,
+      12,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      15
+    ]
+  ],
+  "classification_report": {
+    "Allergic Rhinitis": {
+      "precision": 0.6923076923076923,
+      "recall": 0.6,
+      "f1-score": 0.6428571428571429,
+      "support": 15.0
+    },
+    "Bronchitis": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 15.0
+    },
+    "Common Cold": {
+      "precision": 0.5238095238095238,
+      "recall": 0.7333333333333333,
+      "f1-score": 0.6111111111111112,
+      "support": 15.0
+    },
+    "Dermatitis": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 15.0
+    },
+    "Food Poisoning": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 15.0
+    },
+    "Gastroenteritis": {
+      "precision": 0.9333333333333333,
+      "recall": 0.9333333333333333,
+      "f1-score": 0.9333333333333333,
+      "support": 15.0
+    },
+    "Influenza": {
+      "precision": 0.8235294117647058,
+      "recall": 0.9333333333333333,
+      "f1-score": 0.875,
+      "support": 15.0
+    },
+    "Migraine": {
+      "precision": 0.8571428571428571,
+      "recall": 0.8,
+      "f1-score": 0.8275862068965517,
+      "support": 15.0
+    },
+    "Sinusitis": {
+      "precision": 0.6,
+      "recall": 0.4,
+      "f1-score": 0.48,
+      "support": 15.0
+    },
+    "Tension Headache": {
+      "precision": 0.7647058823529411,
+      "recall": 0.8666666666666667,
+      "f1-score": 0.8125,
+      "support": 15.0
+    },
+    "Urinary Tract Infection": {
+      "precision": 0.9230769230769231,
+      "recall": 0.8,
+      "f1-score": 0.8571428571428571,
+      "support": 15.0
+    },
+    "Viral Fever": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 15.0
+    },
+    "accuracy": 0.8388888888888889,
+    "macro avg": {
+      "precision": 0.8431588019823314,
+      "recall": 0.838888888888889,
+      "f1-score": 0.8366275542784164,
+      "support": 180.0
+    },
+    "weighted avg": {
+      "precision": 0.8431588019823314,
+      "recall": 0.8388888888888889,
+      "f1-score": 0.8366275542784163,
+      "support": 180.0
+    }
+  },
+  "classification_report_text": "                         precision    recall  f1-score   support\n\n      Allergic Rhinitis       0.69      0.60      0.64        15\n             Bronchitis       1.00      1.00      1.00        15\n            Common Cold       0.52      0.73      0.61        15\n             Dermatitis       1.00      1.00      1.00        15\n         Food Poisoning       1.00      1.00      1.00        15\n        Gastroenteritis       0.93      0.93      0.93        15\n              Influenza       0.82      0.93      0.88        15\n               Migraine       0.86      0.80      0.83        15\n              Sinusitis       0.60      0.40      0.48        15\n       Tension Headache       0.76      0.87      0.81        15\nUrinary Tract Infection       0.92      0.80      0.86        15\n            Viral Fever       1.00      1.00      1.00        15\n\n               accuracy                           0.84       180\n              macro avg       0.84      0.84      0.84       180\n           weighted avg       0.84      0.84      0.84       180\n",
+  "limitations": [
+    "Trained exclusively on synthetic mock data; symptom-condition patterns are illustrative only.",
+    "Performance metrics on synthetic data do not reflect real-world clinical accuracy or validity.",
+    "Outputs from predict_proba() are experimental model confidence scores, not calibrated medical probabilities.",
+    "Does not model symptom severity, temporal progression, patient age, medical history, or comorbidities.",
+    "Cannot diagnose medical conditions or replace evaluation by a qualified healthcare professional."
+  ],
+  "disclaimer": "Synthetic dataset evaluation only. Metrics do not represent clinical diagnostic performance."
+}
