@@ -206,11 +206,11 @@ SIDEBAR_DISCLAIMER: str = (
 )
 
 MAIN_DISCLAIMER: str = (
-    "Important Medical Disclaimer: HealthTrack AI is an educational machine learning "
-    "demonstration trained exclusively on synthetic mock data. Predictions are experimental "
-    "pattern matches, NOT medical diagnoses, and confidence scores are NOT clinically "
-    "validated probabilities. Always consult a qualified healthcare professional for "
-    "medical advice, diagnosis, or treatment."
+    "HealthTrack AI is an educational machine learning demonstration trained exclusively "
+    "on synthetic mock data. Predictions are experimental pattern matches, NOT medical "
+    "diagnoses, and confidence scores are NOT clinically validated probabilities. "
+    "Always consult a qualified healthcare professional for medical advice, diagnosis, "
+    "or treatment."
 )
 
 EMERGENCY_DISCLAIMER: str = (

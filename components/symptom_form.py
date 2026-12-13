@@ -136,7 +136,7 @@ def render_symptom_checker(predictor: SymptomPredictor) -> None:
     else:
         st.info("No symptoms selected yet. Check at least one symptom above to begin.")
 
-    btn_col1, btn_col2, _ = st.columns([1.2, 1.0, 2.0])
+    btn_col1, btn_col2, _ = st.columns([1.95, 1.2, 1.35])
     with btn_col1:
         predict_clicked = st.button(
             "Predict Conditions",

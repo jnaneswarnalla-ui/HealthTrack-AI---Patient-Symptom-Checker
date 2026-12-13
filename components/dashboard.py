@@ -113,8 +113,8 @@ def render_dashboard() -> None:
         with col:
             st.markdown(
                 f"""
-                <div class="ht-card">
-                    <div class="ht-card-title" style="font-size:0.96rem;">{html.escape(title)}</div>
+                <div class="ht-card" style="min-height: 210px;">
+                    <div class="ht-card-title" style="font-size:0.94rem;">{html.escape(title)}</div>
                     <p class="ht-card-text" style="font-size:0.84rem;">{html.escape(desc)}</p>
                 </div>
                 """,

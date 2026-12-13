@@ -109,57 +109,62 @@ def render_about_model() -> None:
                 )
 
         st.markdown("### Confusion Matrix & Top Predictive Features")
-        viz_col1, viz_col2 = st.columns(2, gap="medium")
+        cm = report.get("confusion_matrix", [])
+        labels = report.get("class_labels", [])
+        if cm and labels:
+            fig_cm = px.imshow(
+                cm,
+                x=labels,
+                y=labels,
+                color_continuous_scale="Blues",
+                text_auto=True,
+                labels=dict(x="Predicted Condition", y="True Condition", color="Count"),
+            )
+            fig_cm.update_layout(
+                title="Test Set Confusion Matrix (180 Synthetic Records)",
+                height=540,
+                margin=dict(l=30, r=25, t=55, b=30),
+                xaxis=dict(
+                    title=dict(text="Predicted Condition", standoff=14),
+                    tickangle=-35,
+                    automargin=True,
+                ),
+                yaxis=dict(
+                    title=dict(text="True Condition", standoff=20),
+                    automargin=True,
+                ),
+                paper_bgcolor="#FFFFFF",
+            )
+            st.plotly_chart(fig_cm, use_container_width=True)
 
-        with viz_col1:
-            cm = report.get("confusion_matrix", [])
-            labels = report.get("class_labels", [])
-            if cm and labels:
-                fig_cm = px.imshow(
-                    cm,
-                    x=labels,
-                    y=labels,
-                    color_continuous_scale="Blues",
-                    text_auto=True,
-                    labels=dict(x="Predicted Condition", y="True Condition", color="Count"),
-                )
-                fig_cm.update_layout(
-                    title="Test Set Confusion Matrix",
-                    height=440,
-                    margin=dict(l=10, r=10, t=45, b=10),
-                    xaxis_tickangle=-40,
-                    paper_bgcolor="#FFFFFF",
-                )
-                st.plotly_chart(fig_cm, use_container_width=True)
-
-        with viz_col2:
-            importances = report.get("feature_importances", {})
-            if importances:
-                top_items = list(importances.items())[:12]
-                ordered_items = list(reversed(top_items))
-                feat_names = [
-                    SYMPTOM_DISPLAY_NAMES.get(k, k) for k, _ in ordered_items
+        importances = report.get("feature_importances", {})
+        if importances:
+            top_items = list(importances.items())[:12]
+            ordered_items = list(reversed(top_items))
+            feat_names = [
+                SYMPTOM_DISPLAY_NAMES.get(k, k) for k, _ in ordered_items
+            ]
+            feat_vals = [v for _, v in ordered_items]
+            fig_imp = go.Figure(
+                data=[
+                    go.Bar(
+                        x=feat_vals,
+                        y=feat_names,
+                        orientation="h",
+                        marker_color="#0F766E",
+                    )
                 ]
-                feat_vals = [v for _, v in ordered_items]
-                fig_imp = go.Figure(
-                    data=[
-                        go.Bar(
-                            x=feat_vals,
-                            y=feat_names,
-                            orientation="h",
-                            marker_color="#0F766E",
-                        )
-                    ]
-                )
-                fig_imp.update_layout(
-                    title="Top 12 Feature Importances (Gini)",
-                    xaxis_title="Relative Importance",
-                    height=440,
-                    margin=dict(l=10, r=20, t=45, b=30),
-                    paper_bgcolor="#FFFFFF",
-                    plot_bgcolor="#FFFFFF",
-                )
-                st.plotly_chart(fig_imp, use_container_width=True)
+            )
+            fig_imp.update_layout(
+                title="Top 12 Feature Importances (Gini)",
+                xaxis_title="Relative Importance",
+                yaxis=dict(automargin=True),
+                height=420,
+                margin=dict(l=20, r=25, t=45, b=35),
+                paper_bgcolor="#FFFFFF",
+                plot_bgcolor="#FFFFFF",
+            )
+            st.plotly_chart(fig_imp, use_container_width=True)
 
         # Per-class classification report table
         class_report = report.get("classification_report", {})

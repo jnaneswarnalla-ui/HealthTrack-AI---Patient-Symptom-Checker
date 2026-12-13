@@ -27,13 +27,13 @@ def render_how_it_works() -> None:
         (
             "Step 2 — Binary Multi-Hot Feature Encoding",
             "Selected symptoms are mapped to the exact 20-feature order used during model "
-            "training (`1` for selected, `0` for unselected), guaranteeing zero feature "
-            "mismatch between training and inference.",
+            "training (<code>1</code> for selected, <code>0</code> for unselected), "
+            "guaranteeing zero feature mismatch between training and inference.",
         ),
         (
             "Step 3 — Random Forest Scoring & Filtering",
             "The persisted Scikit-learn Random Forest model computes experimental "
-            "scores across 12 synthetic condition categories using `predict_proba()`. "
+            "scores across 12 synthetic condition categories using <code>predict_proba()</code>. "
             "Predictions are sorted descending and filtered by a 20% minimum confidence "
             "threshold; up to 3 top matches are shown.",
         ),
@@ -47,13 +47,13 @@ def render_how_it_works() -> None:
 
     for idx in range(0, len(stages), 2):
         cols = st.columns(2, gap="medium")
-        for col, (title, body) in zip(cols, stages[idx : idx + 2]):
+        for col, (title, body_html) in zip(cols, stages[idx : idx + 2]):
             with col:
                 st.markdown(
                     f"""
-                    <div class="ht-card" style="margin-bottom: 1rem;">
+                    <div class="ht-card" style="margin-bottom: 1rem; min-height: 215px;">
                         <div class="ht-card-title">{html.escape(title)}</div>
-                        <p class="ht-card-text">{html.escape(body)}</p>
+                        <p class="ht-card-text">{body_html}</p>
                     </div>
                     """,
                     unsafe_allow_html=True,
